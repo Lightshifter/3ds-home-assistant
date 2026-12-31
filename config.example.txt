@@ -1,0 +1,3 @@
+host=homeassistant.local
+port=8123
+token=YOUR_LONG_LIVED_TOKEN
