@@ -6,7 +6,7 @@ ARCH := -march=armv6k -mtune=mpcore -mfloat-abi=hard -mtp=soft
 CFLAGS := -std=gnu11 -O2 -Wall -Wextra -Werror -ffunction-sections -fdata-sections $(ARCH) -D__3DS__ -I$(DEVKITPRO)/libctru/include
 SPECS := 3dsx.specs
 
-.PHONY: all clean assets preview
+.PHONY: all clean assets screenshots-host
 all: HA-Remote-3DS.cia HA-Remote-3DS.3dsx
 
 assets:
@@ -34,10 +34,10 @@ HA-Remote-3DS.cia: build/ha-remote.elf ha-remote.rsf icon.icn banner.bnr
 HA-Remote-3DS.3dsx: build/ha-remote.elf icon.icn
 	3dsxtool build/ha-remote.elf $@ --smdh=icon.icn
 
-preview: source/main.c source/fonts.h source/core.h source/gfx.h source/ui.h preview.c
+screenshots-host: source/main.c source/fonts.h source/core.h source/gfx.h source/ui.h host_render.c
 	mkdir -p build
-	gcc -std=gnu11 -O1 -g -fsanitize=address,undefined -Wall -Wextra -Werror -DHOST_PREVIEW -Wno-unused-function preview.c -lm -o build/preview
-	python3 test_host.py
+	gcc -std=gnu11 -O1 -g -fsanitize=address,undefined -Wall -Wextra -Werror -DHOST_PREVIEW -Wno-unused-function host_render.c -lm -o build/screenshots-host
+	python3 check_host.py
 
 clean:
 	rm -rf build HA-Remote-3DS.cia HA-Remote-3DS.3dsx icon.icn banner.bnr

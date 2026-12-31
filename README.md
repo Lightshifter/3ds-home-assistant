@@ -8,7 +8,7 @@ A Home Assistant remote for the New Nintendo 3DS. Control your lights, switches 
 
 - **Version:** 1.0
 - **Title ID:** `000400000F3B7300`
-- **Console:** New Nintendo 3DS only. Tested on a New Nintendo 3DS XL.
+- **Console:** New Nintendo 3DS only. Confirmed working on a New Nintendo 3DS XL.
 - **Author:** Lightshifter
 - **License:** MIT
 
@@ -76,11 +76,15 @@ Devices refresh automatically every five seconds. The token is read only from th
 ## Build
 
     make clean all
-    make preview
+    make screenshots-host
     python3 verify_cia.py
 
-make preview runs host tests against a simulated Home Assistant server and creates preview.png and preview-setup.png.
+make screenshots-host runs the app logic on a computer against a simulated Home Assistant server and saves screenshots.
 
 ## Third-party notices
 
 The app code is MIT licensed (see LICENSE). It is built with devkitARM and libctru (zlib license). The bitmap fonts are rasterised from Barlow (and, where used, Rajdhani or Marcellus), which are licensed under the SIL Open Font License 1.1; see licenses/OFL-1.1.txt.
+
+## Disclaimer
+
+Unofficial homebrew, use at your own risk. Not affiliated with Nintendo.
